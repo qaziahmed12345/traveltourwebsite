@@ -1,0 +1,1035 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Pakistan Trip Visitor - Your Adventure Starts Here</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+<style>
+/* ===== Global Styles & Background ===== */
+
+body {
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+     background: url('https://th.bing.com/th/id/R.a00cebf4d9c16b7d1e82fa6006a5bc41?rik=%2fQYSx%2bSIT8MOYg&riu=http%3a%2f%2fgetwallpapers.com%2fwallpaper%2ffull%2f3%2ff%2fb%2f811603-widescreen-pakistani-wallpaper-3840x2160-for-full-hd.jpg&ehk=CYgLb1lsLQdqQyTP7n%2b%2bnlEo0eV44GjsjwcWGB5P1S4%3d&risl=&pid=ImgRaw&r=0') no-repeat center center fixed;
+    background-size: cover;
+   
+    color: #fff;
+}
+body::before {
+    content: '';
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.7);
+    z-index: -1;
+}
+
+/* ===== Header & Navigation ===== */
+header {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%;
+    background: rgba(0,0,0,0.9);
+    z-index: 100;
+    padding: 15px 0;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+}
+header h1 {
+    margin-bottom: 10px;
+    font-size: 32px;
+    letter-spacing: 1px;
+    color: #ffd700;
+    text-shadow: 1px 1px 3px #000;
+}
+nav {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+nav button {
+    background: linear-gradient(90deg, #ff6b6b, #4ecdc4);
+    border: none;
+    padding: 10px 20px;
+    border-radius: 25px;
+    cursor: pointer;
+    color: #fff;
+    font-weight: bold;
+    transition: 0.3s;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.3);
+}
+nav button:hover {
+    transform: scale(1.05);
+    background: linear-gradient(90deg, #4ecdc4, #ff6b6b);
+}
+
+/* ===== Back Button (Improved) ===== */
+#back-btn {
+    display: none;
+    position: fixed;
+    left: 20px;
+    top: 100px; /* Positioned below the header */
+    background: linear-gradient(135deg, #1abc9c, #16a085);
+    color: #fff;
+    border: none;
+    border-radius: 50%;
+    width: 45px;
+    height: 45px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 20px;
+    font-weight: 900;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.6);
+    cursor: pointer;
+    z-index: 200;
+    transition: all 0.3s;
+}
+#back-btn:hover {
+    background: linear-gradient(135deg, #16a085, #1abc9c);
+    transform: scale(1.1) rotate(-5deg);
+}
+
+/* ===== Container & Sections ===== */
+.container {
+    max-width: 1200px;
+    margin: 130px auto 50px auto;
+    padding: 0 20px;
+}
+section {
+    display: none;
+    margin-bottom: 50px;
+    padding: 40px;
+    border-radius: 15px;
+    background: rgba(0,0,0,0.6);
+    animation: fadeIn 0.5s ease-in-out;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+}
+section h2 {
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 36px;
+    color: #ffd700;
+    border-bottom: 3px solid #ff6b6b;
+    display: inline-block;
+    padding-bottom: 10px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* ===== Home Footer Info (Improved) ===== */
+.home-footer-info {
+    margin-top: 50px;
+    padding: 30px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 15px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    justify-content: space-around;
+    border: 1px solid rgba(255,255,255,0.2);
+}
+.company-overview, .quick-facts {
+    flex: 1;
+    min-width: 300px;
+}
+.company-overview h3, .quick-facts h3 {
+    color: #ff6b6b;
+    border-bottom: 2px solid #4ecdc4;
+    padding-bottom: 8px;
+    margin-bottom: 15px;
+    font-size: 22px;
+}
+.quick-facts table {
+    width: 100%;
+    border-collapse: collapse;
+}
+.quick-facts th, .quick-facts td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px dashed rgba(255,255,255,0.3);
+}
+.quick-facts th {
+    background: transparent;
+    color: #4ecdc4;
+    font-weight: normal;
+    width: 40%;
+}
+.quick-facts td {
+    font-weight: 500;
+    color: #eee;
+}
+
+/* ===== Cards (Destinations/Provinces) ===== */
+.card-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+}
+.card {
+    background: rgba(255,255,255,0.15);
+    border-radius: 15px;
+    overflow: hidden;
+    width: 280px;
+    text-align: center;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+    transition: transform 0.3s, background 0.3s;
+}
+.card:hover {
+    transform: translateY(-8px);
+    background: rgba(255,255,255,0.25);
+}
+.card img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+}
+.card h4 {
+    margin: 15px 0 10px 0;
+    font-size: 22px;
+    color: #ffd700;
+}
+.card p {
+    padding: 0 15px 15px 15px;
+    font-size: 15px;
+}
+.card button {
+    margin-bottom: 15px;
+    padding: 10px 25px;
+    border: none;
+    border-radius: 20px;
+    background: #f39c12; /* Orange */
+    color: white;
+    cursor: pointer;
+    font-weight: bold;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+    transition: background 0.2s;
+}
+.card button:hover { background: #e67e22; }
+
+/* ===== Dynamic Booking Section ===== */
+#booking-section {
+    margin-top: 50px;
+    background: rgba(0, 0, 0, 0.75);
+    border-radius: 15px;
+    padding: 40px;
+}
+.booking-controls select {
+    padding: 10px;
+    border-radius: 8px;
+    border: none;
+    background: rgba(255,255,255,0.2);
+    color: white;
+    min-width: 250px;
+    appearance: none; /* Hide default arrow */
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20"><path fill="%23ffffff" d="M5 6l5 5 5-5z"/></svg>');
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    cursor: pointer;
+}
+.booking-controls option {
+    background: #333; /* For better contrast in dropdown */
+    color: #fff;
+}
+.hotel-card {
+    background: rgba(255,255,255,0.08);
+    border-radius: 10px;
+    padding: 15px;
+    width: 320px;
+    text-align: left;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+    transition: transform 0.3s;
+}
+.hotel-card:hover {
+    transform: scale(1.03);
+    background: rgba(255,255,255,0.15);
+}
+.hotel-card h4 {
+    margin: 5px 0;
+    color: #ffd700;
+    font-size: 18px;
+}
+.hotel-card .rating {
+    color: gold;
+    font-size: 16px;
+    margin-bottom: 10px;
+}
+.hotel-card .features {
+    font-size: 14px;
+    color: #ddd;
+    margin-bottom: 15px;
+}
+.hotel-card .price {
+    font-size: 24px;
+    color: #4ecdc4;
+    font-weight: bold;
+    margin: 10px 0;
+}
+.hotel-card button {
+    width: 100%;
+    background: linear-gradient(45deg,#ff6b6b,#f39c12);
+    color: white;
+    border-radius: 5px;
+    padding: 10px;
+}
+.hotel-card button:hover {
+    opacity: 0.9;
+}
+
+/* ===== Itinerary Section (Improved) ===== */
+#itinerary ul {
+    list-style: none;
+    padding: 0;
+    counter-reset: itinerary-day;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+#itinerary li {
+    counter-increment: itinerary-day;
+    background: rgba(255,255,255,0.08);
+    padding: 20px;
+    border-radius: 10px;
+    border-left: 6px solid #4ecdc4;
+    position: relative;
+    box-shadow: 2px 2px 10px rgba(0,0,0,0.4);
+}
+#itinerary li::before {
+    content: "Day " counter(itinerary-day);
+    position: absolute;
+    left: 0;
+    top: -15px;
+    background: #4ecdc4;
+    color: #000;
+    padding: 4px 12px;
+    border-radius: 5px;
+    font-weight: bold;
+    font-size: 14px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+}
+#itinerary li strong {
+    display: block;
+    font-size: 20px;
+    color: #ffd700;
+    margin-bottom: 5px;
+}
+#itinerary li p {
+    margin-top: 10px;
+    font-size: 15px;
+    line-height: 1.6;
+    color: #ccc;
+}
+.info-icon {
+    margin-right: 8px;
+    color: #4ecdc4;
+}
+
+/* Destination Info Styling */
+#destination-info .info-content {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    align-items: center;
+}
+#destination-info .info-content img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.7);
+}
+#destination-info .info-text {
+    max-width: 900px;
+    text-align: left;
+    padding: 25px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+}
+#destination-info .info-text h3 {
+    color: #ff6b6b;
+    border-bottom: 2px solid #ffd700;
+    padding-bottom: 5px;
+    margin-bottom: 15px;
+    font-size: 24px;
+}
+#destination-info .info-text ul {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 20px;
+}
+#destination-info .info-text li {
+    background: rgba(0,0,0,0.2);
+    padding: 8px;
+    border-radius: 5px;
+}
+
+/* ===== Modals (Auth & Message) ===== */
+.modal {
+    display: none;
+    position: fixed;
+    top:0; left:0;
+    width: 100%; height:100%;
+    background: rgba(0,0,0,0.9);
+    justify-content: center;
+    align-items: center;
+    z-index: 300;
+}
+.modal-content {
+    background: #fff;
+    border-radius: 20px;
+    padding: 30px;
+    width: 350px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+}
+.modal-content input {
+    width: 100%;
+    margin-bottom: 15px;
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    color: #333;
+}
+.modal-content button {
+    padding: 12px;
+    width: 100%;
+    border-radius: 25px;
+    border: none;
+    margin-bottom: 10px;
+    background: linear-gradient(45deg,#ff6b6b,#4ecdc4);
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+.modal-content button:hover { opacity: 0.9; }
+#message-modal .modal-content button {
+    background: #f39c12;
+}
+#message-modal .modal-content button:hover {
+    background: #e67e22;
+}
+
+/* ===== Responsive Design ===== */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+@media (max-width: 768px) {
+    .container { margin-top: 180px; }
+    header { padding: 10px 0; }
+    header h1 { font-size: 24px; }
+    nav button { padding: 8px 15px; font-size: 14px; }
+    #back-btn { top: 75px; left: 10px; width: 40px; height: 40px; }
+    .card, .hotel-card { width: 100%; }
+    .home-footer-info { flex-direction: column; }
+    #destination-info .info-text ul { grid-template-columns: 1fr; }
+}
+
+/* Enhanced Contact Section Styles */
+#contact {
+    background: rgba(0,0,0,0.7);
+    border-radius: 15px;
+    padding: 40px;
+    margin: 50px auto;
+    max-width: 700px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+}
+#contact h2 {
+    text-align:center;
+    color: #ffd700;
+    margin-bottom: 25px;
+}
+#contact p {
+    text-align:center;
+    color: #ccc;
+    font-size: 18px;
+    margin-bottom: 40px;
+}
+#contact form {
+    display:flex;
+    flex-direction: column;
+    gap: 20px;
+}
+#contact form div {
+    position: relative;
+}
+#contact form i {
+    position: absolute;
+    top: 50%;
+    left: 12px;
+    transform: translateY(-50%);
+    color: #4ecdc4;
+}
+#contact textarea i {
+    top: 15px;
+    transform: none;
+}
+#contact input, #contact textarea {
+    padding-left: 40px;
+    border-radius: 10px;
+    border: none;
+    height: 40px;
+    background: rgba(255,255,255,0.1);
+    color: white;
+    font-size: 16px;
+    resize: none;
+}
+#contact textarea {
+    height: 100px;
+}
+#contact input::placeholder, #contact textarea::placeholder {
+    color: #bbb;
+}
+#contact button {
+    background: linear-gradient(45deg,#ff6b6b,#f39c12);
+    padding: 12px;
+    border: none;
+    border-radius: 25px;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(255, 107, 107, 0.6);
+    transition: background 0.3s;
+}
+#contact button:hover {
+    background: linear-gradient(45deg,#f39c12,#ff6b6b);
+}
+
+/* Social Icons */
+.social-icons {
+    margin-top: 40px;
+    text-align: center;
+}
+.social-icons h4 {
+    color:#ffd700;
+    margin-bottom: 15px;
+}
+.social-icons div {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+}
+.social-icons a {
+    color:#4ecdc4;
+    font-size: 24px;
+    transition: transform 0.3s, color 0.3s;
+}
+.social-icons a:hover {
+    color: #ffd700 !important;
+    transform: scale(1.2);
+}
+</style>
+</head>
+<body>
+
+<header>
+    <button id="back-btn" onclick="goBack()">
+        <i class="fas fa-arrow-left"></i>
+    </button>
+    <h1>Pakistan Trip Visitor</h1>
+    <nav>
+        <button onclick="showSection('home')">Home</button>
+        <button onclick="showSection('destinations')">Destinations</button>
+        <button onclick="showSection('itinerary')">Itinerary</button>
+        <button onclick="showSection('about')">About</button>
+        <button onclick="showSection('contact')">Contact</button>
+        <button id="login-btn" onclick="showAuthModal('login')">Login</button>
+    </nav>
+</header>
+
+<div class="container">
+
+    <section id="home">
+        <h2 style="display: block;">Explore the Unforgettable</h2>
+        <p style="text-align:center; font-size:18px; margin-bottom:40px; color: #ddd;">Discover the land of majestic mountains, ancient civilizations, and unparalleled hospitality. Your journey through Pakistan's diverse landscape begins now.</p>
+        
+        <h3 style="text-align:center; margin-bottom:20px; color:#ffd700; font-size: 24px;">Explore Our Provinces</h3>
+        <div class="card-container">
+            <div class="card">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/Royal_mosque_Lahore.jpg/330px-Royal_mosque_Lahore.jpg" alt="Punjab">
+                <h4>Punjab</h4>
+                <p>The cultural cradle, home to Lahore's Mughal splendor and vast agricultural lands.</p>
+                <button onclick="selectProvince('Punjab')">View Highlights</button>
+            </div>
+            <div class="card">
+                                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d1/Jinnah_Mausoleum.JPG/330px-Jinnah_Mausoleum.JPG" alt="sindh">
+                <h4>Sindh</h4>
+                <p>Gateway to the sea, featuring the bustling metropolis of Karachi and ancient sites like Mohenjo-daro.</p>
+                <button onclick="selectProvince('Sindh')">View Highlights</button>
+            </div>
+            <div class="card">
+                               <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQr3svsj0Y2p73QkPpoMmT2nD78HcgGzPYP6w&s" alt="KPK">
+                <h4>Khyber Pakhtunkhwa</h4>
+                <p>The land of mountains and valleys, leading to the breathtaking Hindukush and Himalayan ranges.</p>
+                <button onclick="selectProvince('KPK')">View Highlights</button>
+            </div>
+            <div class="card">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSLVRUtNcTbYSMA_bNB_NDPmoklnoGQ8qS8Ag&s" alt="balochistan">
+                <h4>Balochistan</h4>
+                <p>Vast, mysterious terrain with rugged mountains, stunning coastlines, and unique geological formations.</p>
+                <button onclick="selectProvince('Balochistan')">View Highlights</button>
+            </div>
+        </div>
+        
+        <div id="booking-section">
+            <h2 style="display: block;">Find Your Perfect Stay 🛌</h2>
+            <div class="booking-controls" style="text-align: center; margin-bottom: 25px;">
+                <label for="province-select" style="font-size: 18px; margin-right: 15px; color: #4ecdc4;"><i class="fas fa-map-marker-alt"></i> Select Province:</label>
+                <select id="province-select" onchange="loadHotelsByProvince(this.value)">
+                    <option value="">-- Choose Province --</option>
+                    <option value="Punjab">Punjab</option>
+                    <option value="Sindh">Sindh</option>
+                    <option value="KPK">Khyber Pakhtunkhwa</option>
+                    <option value="Balochistan">Balochistan</option>
+                </select>
+            </div>
+            <div id="hotel-listings" class="hotel-card-container">
+                <p style="text-align:center; color: #ddd; width: 100%;">Select a province above to view available 5-star hotels and luxury resorts.</p>
+            </div>
+        </div>
+
+        <div class="home-footer-info">
+            <div class="company-overview">
+                <h3><i class="fas fa-globe-asia"></i> Our Vision & Commitment</h3>
+                <p>Since 2018, <strong>Pakistan Trip Visitor</strong> has been the premier curator of bespoke travel experiences. Our mission is to promote sustainable tourism, connecting global travelers with the authentic beauty, deep history, and warm hospitality of Pakistan. We specialize in luxury, customized, and secure tours that leave a lasting positive impact on both our guests and local communities. Your adventure is our passion.</p>
+            </div>
+            <div class="quick-facts">
+                <h3><i class="fas fa-chart-line"></i> Quick Travel Facts</h3>
+                <table>
+                    <tr><th><i class="fas fa-mountain"></i> Highest Peak</th><td>K2 (8,611m)</td></tr>
+                    <tr><th><i class="fas fa-city"></i> Largest City</th><td>Karachi</td></tr>
+                    <tr><th><i class="fas fa-calendar-alt"></i> Best Time to Visit</th><td>Spring (Mar-May) & Autumn (Sep-Nov)</td></tr>
+                    <tr><th><i class="fas fa-money-bill-wave"></i> Currency</th><td>Pakistani Rupee (PKR)</td></tr>
+                    <tr><th><i class="fas fa-language"></i> National Language</th><td>Urdu</td></tr>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <section id="province-details">
+        <!-- Dynamic content populated by selectProvince() -->
+    </section>
+
+    <section id="destination-info">
+        <!-- Dynamic content populated by selectDestination() -->
+    </section>
+
+    <section id="destinations">
+        <h2>Must-Visit Destinations</h2>
+        <div class="card-container">
+            <div class="card">
+                <img src="https://placehold.co/300x160/e67e22/ffffff?text=Fairy+Meadows" alt="Fairy Meadows" />
+                <h4>Fairy Meadows, Gilgit</h4>
+                <p>A tranquil base camp for Nanga Parbat, offering unparalleled views and serenity.</p>
+                <button onclick="selectDestination('Fairy Meadows')">View Details</button>
+            </div>
+            <div class="card">
+                <img src="https://placehold.co/300x160/95a5a6/ffffff?text=Taxila+Ruins" alt="Taxila" />
+                <h4>Taxila, Punjab</h4>
+                <p>An ancient Buddhist and Hindu site, a UNESCO World Heritage treasure trove of Gandhara art.</p>
+                <button onclick="selectDestination('Taxila')">View Details</button>
+            </div>
+            <div class="card">
+                <img src="https://placehold.co/300x160/3498db/ffffff?text=Neelum+Valley" alt="Neelum Valley" />
+                <h4>Neelum Valley, AJK</h4>
+                <p>A paradise in Azad Jammu & Kashmir, known for its lush forests, streams, and natural beauty.</p>
+                <button onclick="selectDestination('Neelum Valley')">View Details</button>
+            </div>
+             <div class="card">
+                <img src="https://placehold.co/300x160/f1c40f/ffffff?text=Lahore+Fort" alt="Lahore" />
+                <h4>Lahore, Punjab</h4>
+                <p>The cultural heart of Pakistan, known for its Mughal architecture and delicious food.</p>
+                <button onclick="selectDestination('Lahore')">View Details</button>
+            </div>
+            <div class="card">
+                <img src="https://placehold.co/300x160/c0392b/ffffff?text=Karachi+Skyline" alt="Karachi" />
+                <h4>Karachi, Sindh</h4>
+                <p>Pakistan's largest city, offering beaches, markets, and modern attractions.</p>
+                <button onclick="selectDestination('Karachi')">View Details</button>
+            </div>
+            <div class="card">
+                <img src="https://placehold.co/300x160/2ecc71/ffffff?text=Islamabad+View" alt="Islamabad" />
+                <h4>Islamabad, ICT</h4>
+                <p>The capital city, famous for its parks, museums, and scenic views.</p>
+                <button onclick="selectDestination('Islamabad')">View Details</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="itinerary">
+        <h2>7-Day Grand Pakistan Tour</h2>
+        <ul>
+            <li>
+                <strong>Day 1: Arrival in Islamabad & Taxila Exploration</strong>
+                <p><i class="fas fa-plane info-icon"></i> Arrive at ISB Airport. Transfer to a hotel near the Margalla Hills. Afternoon trip to <strong>Taxila</strong>, a UNESCO World Heritage site, exploring the ancient ruins and museums of the Gandhara civilization.</p>
+            </li>
+            <li>
+                <strong>Day 2: Scenic Drive to Naran Valley</strong>
+                <p><i class="fas fa-car-side info-icon"></i> Drive along the picturesque Hazara Motorway towards <strong>Naran</strong>. Stop at the <strong>Kaghan Valley</strong> for stunning natural views and waterfall photo opportunities. Check-in to a mountain resort.</p>
+            </li>
+            <li>
+                <strong>Day 3: Lake Saiful Muluk & Mountain Vistas</strong>
+                <p><i class="fas fa-hiking info-icon"></i> Morning jeep ride to the breathtaking <strong>Lake Saiful Muluk</strong>. Enjoy the serene blue waters and the surrounding peaks. Afternoon exploration of the local Naran bazaar and tea with a view.</p>
+            </li>
+            <li>
+                <strong>Day 4: Return to Islamabad & City Tour</strong>
+                <p><i class="fas fa-road info-icon"></i> Scenic morning drive back to Islamabad. Check-in to the hotel. Afternoon: Visit the majestic <strong>Faisal Mosque</strong> and the panoramic viewpoint of <strong>Daman-e-Koh</strong>.</p>
+            </li>
+            <li>
+                <strong>Day 5: Fly to Karachi & Coastal Exploration</strong>
+                <p><i class="fas fa-building info-icon"></i> Morning flight from ISB to KHI. Check-in in Karachi. Afternoon: Visit the <strong>Mazar-e-Quaid</strong> (Jinnah's Mausoleum) and a drive along <strong>Clifton Beach</strong> at sunset. Enjoy local street food in the evening.</p>
+            </li>
+            <li>
+                <strong>Day 6: Karachi Culture & History</strong>
+                <p><i class="fas fa-archway info-icon"></i> Morning: Explore the historic architecture of <strong>Frere Hall</strong> and the bustling activity of <strong>Empress Market</strong>. Afternoon: Visit the <strong>Mohatta Palace Museum</strong> for a dose of regional art and history. Farewell dinner.</p>
+            </li>
+            <li>
+                <strong>Day 7: Departure</strong>
+                <p><i class="fas fa-suitcase-rolling info-icon"></i> Morning: Last-minute souvenir shopping (maybe unique Sindhi crafts). Transfer to Jinnah International Airport (KHI) for your onward journey, filled with unforgettable memories.</p>
+            </li>
+        </ul>
+    </section>
+
+    <section id="about">
+        <h2>About Pakistan - The Destination</h2>
+        <p style="text-align:center; font-size:18px;">Pakistan is a land of incredible contrasts, featuring five of the world's 14 tallest mountains, a rich heritage spanning 10,000 years, and the hospitality of 220 million people. Explore the legacies of the Indus Valley Civilization, the Mughal Empire, and the mystical Sufi traditions. It truly is 'The Hidden Jewel of Asia'.</p>
+    </section>
+
+    <section id="contact">
+        <h2>Contact Our Travel Experts</h2>
+        <p>
+            Email: <a href="mailto:info@pakistantrip.com" style="color:#4ecdc4; text-decoration:none;">info@pakistantrip.com</a><br>
+            Phone: <a href="tel:+92511234567" style="color:#4ecdc4; text-decoration:none;">+92-51-1234567</a><br>
+            Connect with us for custom tours and inquiries.
+        </p>
+        <form onsubmit="event.preventDefault(); showMessage('Message Sent!', 'Thank you for reaching out! A travel consultant will contact you within 24 hours.');">
+            <div>
+                <i class="fas fa-user"></i>
+                <input type="text" placeholder="Your Full Name" required />
+            </div>
+            <div>
+                <i class="fas fa-envelope"></i>
+                <input type="email" placeholder="Your Email Address" required />
+            </div>
+            <div>
+                <i class="fas fa-comment-dots"></i>
+                <textarea placeholder="Tell us about your trip idea or question..." rows="5" required></textarea>
+            </div>
+            <button type="submit">Send Message</button>
+        </form>
+        <div class="social-icons">
+            <h4>Follow Our Adventures</h4>
+            <div>
+                <a href="#" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" target="_blank"><i class="fab fa-twitter"></i></a>
+                <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+                <a href="#" target="_blank"><i class="fab fa-youtube"></i></a>
+            </div>
+        </div>
+    </section>
+</div>
+
+<!-- Authentication Modal -->
+<div id="auth-modal" class="modal">
+    <div class="modal-content">
+        <h2 id="auth-title" style="color:#3498db;">Login</h2>
+        <input type="text" placeholder="Name" id="reg-name" class="register-field" />
+        <input type="date" placeholder="Date of Birth" id="reg-dob" class="register-field" />
+        <input type="text" placeholder="Contact No" id="reg-contact" class="register-field" />
+        <input type="email" placeholder="Email" id="auth-email" />
+        <input type="password" placeholder="Password" id="auth-password" />
+        <button id="auth-submit-btn" onclick="handleAuth()">Login</button>
+        <p id="auth-switch-text" style="color: #666; margin: 15px 0 10px; font-size: 14px;">
+            Don't have an account? 
+            <a href="#" onclick="showAuthModal('register'); return false;" style="color: #ff6b6b; font-weight: bold; text-decoration: none;">Register here</a>
+        </p>
+        <button onclick="closeAuthModal()" style="background: #95a5a6;">Close</button>
+    </div>
+</div>
+
+<!-- Custom Message Modal (Replaces alert()) -->
+<div id="message-modal" class="modal">
+    <div class="modal-content">
+        <h2 id="msg-title" style="color:#ff6b6b; margin-bottom: 10px;">Notification</h2>
+        <p id="msg-body" style="color: #333; margin-bottom: 20px;"></p>
+        <button onclick="closeMessageModal()">OK</button>
+    </div>
+</div>
+
+<script>
+let currentAuthMode = 'login'; 
+
+const provinceData = {
+    'Punjab': [
+        'Lahore Fort (Shahi Qila)', 'Badshahi Mosque, Lahore', 'Katpas Raj Temple, Chakwal',
+        'Khewra Salt Mine, Jhelum', 'Harappa Ruins, Sahiwal', 'Shalimar Gardens, Lahore'
+    ],
+    'Sindh': [
+        'Mazar-e-Quaid, Karachi', 'Mohenjo-daro (Ancient City)', 'Clifton Beach, Karachi',
+        'Makli Necropolis, Thatta', 'Gorakh Hill Station, Dadu', 'Kirthar National Park'
+    ],
+    'KPK': [
+        'Swat Valley (The Switzerland of Pakistan)', 'Kaghan Valley', 'Lake Saiful Muluk, Naran',
+        'Khyber Pass, Peshawar', 'Shandur Pass (High-altitude Plateau)', 'Takht-i-Bahi (Buddhist Monastery)'
+    ],
+    'Balochistan': [
+        'Hingol National Park (Princess of Hope)', 'Astola Island (Haft Talar)', 'Quaid-e-Azam Residency, Ziarat',
+        'Hanna Lake, Quetta', 'Kund Malir Beach, Makran Coast', 'Mehrgarh (Neolithic Site)'
+    ]
+};
+
+
+const hotelData = {
+    'Punjab': [
+        { name: 'Avari Hotel Lahore', rating: 5, city: 'Lahore', basePrice: 24000, features: 'Historic, Pool, Spa, Buffet' },
+        { name: 'Nishat Hotel Emporium', rating: 4.8, city: 'Lahore', basePrice: 28000, features: 'Shopping Access, Modern Design, Rooftop' },
+        { name: 'Pearl Continental Rawalpindi', rating: 4.5, city: 'Rawalpindi', basePrice: 21000, features: 'City Center, Business Lounge, Security' },
+        { name: 'Serena Hotel Faisalabad', rating: 4.9, city: 'Faisalabad', basePrice: 23000, features: 'Executive Suites, Fine Dining, Gardens' }
+    ],
+    'Sindh': [
+        { name: 'Mövenpick Hotel Karachi', rating: 4.7, city: 'Karachi', basePrice: 32000, features: 'Prime Location, Sea Views, Gourmet Food' },
+        { name: 'Avari Towers Karachi', rating: 4.5, city: 'Karachi', basePrice: 29000, features: 'Beach Access, Gym, Spa' },
+        { name: 'Marriott Hotel Sukkur', rating: 4.2, city: 'Sukkur', basePrice: 18000, features: 'River View, Comfort, Convention Center' }
+    ],
+    'KPK': [
+        { name: 'Serena Hotel Peshawar', rating: 4.6, city: 'Peshawar', basePrice: 25000, features: 'Historic Elegance, Security, Culture Tours' },
+        { name: 'Swat Serena Hotel', rating: 4.8, city: 'Swat', basePrice: 27000, features: 'Mountain Views, Hiking Trails, Fireplace' },
+        { name: 'Falak Sar Hotel Kalam', rating: 4.1, city: 'Kalam', basePrice: 15000, features: 'Riverside Location, Cozy Rooms, Local Cuisine' }
+    ],
+    'Balochistan': [
+        { name: 'Quetta Serena Hotel', rating: 4.5, city: 'Quetta', basePrice: 20000, features: 'Comfort, Secure, Local Handicraft Shop' },
+        { name: 'Ziarat Continental Resort', rating: 4.0, city: 'Ziarat', basePrice: 14000, features: 'Wooden Cabins, Quaid-e-Azam Residency View' }
+    ]
+};
+
+const destinationDetails = {
+    'Lahore': {
+        title: 'Lahore: The Heart of Pakistan',
+        description: 'Lahore, the cultural and artistic center, is famous for its rich Mughal heritage. From the massive Badshahi Mosque and Lahore Fort to the lively Walled City and food streets, the city is a paradise for history buffs and food connoisseurs. It is the spiritual home of Punjabi culture.',
+        facts: ['Province: Punjab', 'Historic Name: City of Gardens', 'Key Attraction: Lahore Fort, Badshahi Mosque', 'Cuisine: Rich Mughlai and Punjabi food'],
+        image: 'https://placehold.co/800x400/f1c40f/333?text=Lahore+Fort+and+Mosque' 
+    },
+    'Karachi': {
+        title: 'Karachi: The City of Lights',
+        description: 'Pakistan\'s largest and most cosmopolitan city, Karachi is the economic powerhouse located on the Arabian Sea coast. It mixes modern high-rises with colonial-era architecture. Highlights include Mazar-e-Quaid, Clifton Beach, and its vibrant commercial districts.',
+        facts: ['Province: Sindh', 'Historic Name: City of Lights', 'Key Attraction: Mazar-e-Quaid, Clifton Beach', 'Economy: Financial and industrial hub'],
+        image: 'https://placehold.co/800x400/2980b9/ffffff?text=Karachi+Skyline' 
+    },
+    'Islamabad': {
+        title: 'Islamabad: The Beautiful Capital',
+        description: 'The meticulously planned capital city, nestled at the foot of the Margalla Hills. Islamabad is renowned for its high quality of life, cleanliness, and lush green scenery. It offers serene parks, museums, and excellent hiking opportunities right within the city limits.',
+        facts: ['Status: Federal Capital', 'Feature: Planned city, Greenery', 'Key Attraction: Faisal Mosque, Pakistan Monument', 'Accessibility: Gateway to Northern Pakistan'],
+        image: 'https://placehold.co/800x400/2ecc71/333?text=Faisal+Mosque+View'
+    },
+    'Fairy Meadows': {
+        title: 'Fairy Meadows: Gateway to Nanga Parbat',
+        description: 'One of the most spectacular, high-altitude grasslands in Pakistan, offering the closest ground-level view of Nanga Parbat (the Killer Mountain). It requires a jeep ride and a short trek, but the views and tranquility are absolutely worth the effort.',
+        facts: ['Region: Gilgit-Baltistan', 'Altitude: 3,300 meters (10,800 ft)', 'Key Feature: View of Nanga Parbat', 'Accessibility: Jeep track followed by 3-4 hour hike'],
+        image: 'https://placehold.co/800x400/e67e22/333?text=Fairy+Meadows+Nanga+Parbat'
+    },
+    'Taxila': {
+        title: 'Taxila: The Cradle of Gandhara',
+        description: 'An ancient city and a UNESCO World Heritage Site, Taxila was a crucial center of Buddhist learning and culture from the 6th century BC to the 5th century AD. It is an archaeological treasure trove, showcasing stupas, monasteries, and ancient Greek and Indian architectural fusion.',
+        facts: ['Region: Punjab (near Islamabad)', 'Era: Gandhara Civilization', 'Key Attraction: Dharmarajika Stupa, Taxila Museum', 'Status: UNESCO World Heritage Site'],
+        image: 'https://placehold.co/800x400/95a5a6/333?text=Taxila+Ancient+Ruins'
+    },
+    'Neelum Valley': {
+        title: 'Neelum Valley: The Paradise of AJK',
+        description: 'Located in Azad Jammu & Kashmir, the Neelum Valley is famed for its lush green hills, dense forests, winding river, and breathtaking natural scenery. Key spots include Sharda University ruins, Kutton, and Kel, making it a favorite for nature lovers and trekkers.',
+        facts: ['Region: Azad Jammu & Kashmir (AJK)', 'Feature: Lush Forests and River', 'Key Attraction: Sharda, Taobat', 'Activity: Trekking, Camping, Nature photography'],
+        image: 'https://placehold.co/800x400/3498db/ffffff?text=Neelum+River+AJK'
+    }
+};
+
+function showMessage(title, message) {
+    document.getElementById('msg-title').textContent = title;
+    document.getElementById('msg-body').textContent = message;
+    document.getElementById('message-modal').style.display = 'flex';
+}
+function closeMessageModal() {
+    document.getElementById('message-modal').style.display = 'none';
+}
+
+function showSection(id){
+    document.querySelectorAll('section').forEach(s => s.style.display='none');
+    document.getElementById(id).style.display='block';
+    
+    // Manage Back Button visibility
+    const backBtn = document.getElementById('back-btn');
+    if (id === 'home') {
+        backBtn.style.display = 'none';
+    } else if (id === 'province-details' || id === 'destination-info') {
+        // Handled by custom select functions
+    } else {
+        backBtn.style.display = 'flex';
+        backBtn.onclick = goBack; // Default back to home
+    }
+}
+
+function goBack(){ 
+    showSection('home'); 
+}
+
+function loadHotelsByProvince(province) {
+    const hotelListings = document.getElementById('hotel-listings');
+    hotelListings.innerHTML = ''; // Clear previous listings
+
+    if (!province) {
+        hotelListings.innerHTML = '<p style="text-align:center; color: #ddd; width: 100%;">Select a province above to view available 5-star hotels and luxury resorts.</p>';
+        return;
+    }
+
+    const hotels = hotelData[province];
+    if (!hotels || hotels.length === 0) {
+        hotelListings.innerHTML = `<p style="text-align:center; color: #ddd; width: 100%;">No luxury accommodations found in ${province} at this time.</p>`;
+        return;
+    }
+
+    hotels.forEach(hotel => {
+        const randomPrice = hotel.basePrice + (Math.floor(Math.random() * 8) - 4) * 1000;
+        const priceFormatted = `PKR ${randomPrice.toLocaleString('en-US')}`;
+
+        const stars = Array(Math.floor(hotel.rating)).fill('<i class="fas fa-star"></i>').join('');
+        const halfStar = (hotel.rating % 1 !== 0) ? '<i class="fas fa-star-half-alt"></i>' : '';
+
+        const card = `
+            <div class="hotel-card">
+                <h4>${hotel.name} (${hotel.city})</h4>
+                <div class="rating">${stars}${halfStar} (${hotel.rating} / 5)</div>
+                <div class="features"><i class="fas fa-concierge-bell"></i> ${hotel.features}</div>
+                <div class="price">${priceFormatted} / Night</div>
+                <button onclick="showMessage('Booking Requested!', 'You have selected ${hotel.name}. Our agent will contact you shortly to confirm your booking at ${priceFormatted}.')">
+                    Book Now
+                </button>
+            </div>
+        `;
+        hotelListings.insertAdjacentHTML('beforeend', card);
+    });
+}
+
+function selectProvince(province){
+    const detailSection = document.getElementById('province-details');
+    const destinations = provinceData[province];
+    
+    let content = `<h2>Top Attractions in ${province}</h2>`;
+    content += `<ul style="display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; list-style: none; padding: 0; margin-top: 30px;">`;
+    destinations.forEach(place => {
+        content += `<li style="background: rgba(255,255,255,0.1); padding: 15px; border-radius: 10px; width: 45%; min-width: 250px; box-shadow: 0 2px 5px rgba(0,0,0,0.5);">
+                        <i class="fas fa-map-pin" style="color:#ffd700; margin-right: 10px;"></i>
+                        <strong>${place}</strong>
+                    </li>`;
+    });
+    content += `</ul>`;
+    
+    detailSection.innerHTML = content;
+    
+    showSection('province-details');
+    document.getElementById('back-btn').style.display = 'flex';
+    document.getElementById('back-btn').onclick = function() {
+        showSection('home');
+    };
+}
+
+function selectDestination(destination){
+    const infoSection = document.getElementById('destination-info');
+    const data = destinationDetails[destination];
+
+    if (!data) {
+        showMessage('Error', 'Information not found for this destination.');
+        return;
+    }
+
+    let factsList = data.facts.map(fact => `<li><i class="fas fa-check-circle info-icon"></i> ${fact}</li>`).join(''); 
+    
+    let content = `<h2>${data.title}</h2>
+        <div class="info-content">
+            <img src="${data.image}" onerror="this.src='https://placehold.co/800x400/95a5a6/ffffff?text=Image+Not+Found'" alt="${destination} Image" />
+            <div class="info-text">
+                <h3><i class="fas fa-book-open"></i> Overview</h3>
+                <p style="line-height: 1.6;">${data.description}</p>
+                <h3><i class="fas fa-lightbulb"></i> Quick Facts</h3>
+                <ul style="text-align: left;">
+                    ${factsList}
+                </ul>
+            </div>
+        </div>
+    `;
+
+    infoSection.innerHTML = content;
+    
+    showSection('destination-info');
+    document.getElementById('back-btn').style.display = 'flex';
+    document.getElementById('back-btn').onclick = function() {
+        showSection('destinations');
+    };
+}
+
+// --- Auth Modal Functions ---
+function showAuthModal(mode){ 
+    const modal = document.getElementById('auth-modal');
+    const title = document.getElementById('auth-title');
+    const submitBtn = document.getElementById('auth-submit-btn');
+    const switchText = document.getElementById('auth-switch-text');
+    const registerFields = document.querySelectorAll('.register-field');
+    
+    currentAuthMode = mode;
+    
+    if (mode === 'login') {
+        title.textContent = 'Login to Your Account';
+        submitBtn.textContent = 'Login';
+        switchText.innerHTML = `Don't have an account? <a href="#" onclick="showAuthModal('register'); return false;" style="color: #ff6b6b; font-weight: bold; text-decoration: none;">Register here</a>`;
+        registerFields.forEach(f => f.style.display = 'none');
+        title.style.color = '#3498db';
+    } else { 
+        title.textContent = 'Create New Account';
+        submitBtn.textContent = 'Register';
+        switchText.innerHTML = `Already have an account? <a href="#" onclick="showAuthModal('login'); return false;" style="color: #ff6b6b; font-weight: bold; text-decoration: none;">Login here</a>`;
+        registerFields.forEach(f => f.style.display = 'block');
+        title.style.color = '#1abc9c';
+    }
+    
+    modal.style.display='flex'; 
+}
+
+function closeAuthModal(){ 
+    document.getElementById('auth-modal').style.display='none'; 
+}
+
+function handleAuth(){
+    const email = document.getElementById('auth-email').value;
+    const password = document.getElementById('auth-password').value;
+
+    if (currentAuthMode === 'login') {
+        if(email && password){ 
+            showMessage('Welcome Back!', `Login successful for user: ${email}. Enjoy planning your trip!`); 
+            closeAuthModal(); 
+        } else {
+            showMessage('Login Failed', 'Please enter both email and password for login.');
+        }
+    } else { 
+        const name = document.getElementById('reg-name').value;
+        const dob = document.getElementById('reg-dob').value;
+        const contact = document.getElementById('reg-contact').value;
+        
+        if(name && dob && email && password && contact){ 
+            showMessage('Registration Complete!', `Thank you, ${name}! Your account is registered. You can now log in.`); 
+            showAuthModal('login');
+        } else {
+            showMessage('Registration Required', 'Please fill in all registration fields to create your account.');
+        }
+    }
+}
+
+window.onload = function() {
+    showSection('home');
+    loadHotelsByProvince('');
+};
+</script>
+</body>
+</html>
